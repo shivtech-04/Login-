@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login - Logout System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(17, 17, 30, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    background: rgba(0, 0, 0, 0.5);
+    border-bottom: 2px solid rgba(0, 242, 255, 0.2);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    color: rgba(0, 242, 255, 0.6);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tab-btn:hover {
+    color: #00f2ff;
+}
+
+.tab-btn.active {
+    color: #00f2ff;
+    border-bottom: 3px solid #00f2ff;
+    box-shadow: 0 -5px 15px rgba(0, 242, 255, 0.3);
+}
+
+/* Content */
+.tab-content {
+    padding: 40px;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tab-pane {
+    display: none;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Title */
+h2 {
+    color: #00f2ff;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 28px;
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+/* Form Group */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #00f2ff;
+    font-size: 14px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(0, 242, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #00f2ff;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+input::placeholder {
+    color: rgba(0, 242, 255, 0.5);
+}
+
+/* Button */
+button.btn-login, button.btn-logout {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 2px solid #00f2ff;
+    color: #00f2ff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+button.btn-login:hover, button.btn-logout:hover {
+    background: #00f2ff;
+    color: #0f0f0f;
+    box-shadow: 0 0 20px #00f2ff, 0 0 40px rgba(0, 242, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+button.btn-login:active, button.btn-logout:active {
+    transform: translateY(0);
+}
+
+/* Message */
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: none;
+    font-size: 14px;
+    text-align: center;
+}
+
+.message.error {
+    background: rgba(255, 69, 69, 0.2);
+    color: #ff4545;
+    border: 1px solid #ff4545;
+    display: block;
+}
+
+.message.success {
+    background: rgba(0, 242, 100, 0.2);
+    color: #00f264;
+    border: 1px solid #00f264;
+    display: block;
+}
+
+/* User Info */
+.user-info {
+    background: rgba(0, 242, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 30px;
+    border: 1px solid rgba(0, 242, 255, 0.3);
+}
+
+.user-info p {
+    color: rgba(0, 242, 255, 0.7);
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.user-info .username {
+    color: #00f2ff;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0 0 0;
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        max-width: 100%;
+        border-radius: 0;
+    }
+    
+    .tab-content {
+        padding: 30px 20px;
+    }
+    
+    h2 {
+        font-size: 24px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">🔐 Login</button>
+        <button class="tab-btn" onclick="switchTab('account')">👤 Account</button>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="tab-content">
+        <!-- LOGIN TAB -->
+        <div class="tab-pane active" id="login">
+            <h2>Login</h2>
+            <div class="message" id="loginMessage"></div>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username or Email</label>
+                    <input type="text" id="username" placeholder="Enter your username or email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+
+            <p style="color: rgba(0, 242, 255, 0.6); text-align: center; margin-top: 20px; font-size: 12px;">
+                Demo: Use any username and password
+            </p>
+        </div>
+
+        <!-- ACCOUNT TAB -->
+        <div class="tab-pane" id="account">
+            <div id="loggedOutContent">
+                <h2 style="margin-bottom: 40px;">Please Login First</h2>
+                <p style="color: rgba(0, 242, 255, 0.7); text-align: center; margin-bottom: 30px;">
+                    You need to login to access your account
+                </p>
+                <button type="button" class="btn-login" onclick="switchTab('login')">Go to Login</button>
+            </div>
+
+            <div id="loggedInContent" style="display: none;">
+                <h2>Account</h2>
+                <div class="user-info">
+                    <p>Welcome back!</p>
+                    <div class="username" id="displayUsername"></div>
+                    <p style="font-size: 12px; margin-top: 8px;">Last login: <span id="lastLogin">Just now</span></p>
+                </div>
+
+                <div style="background: rgba(0, 242, 255, 0.05); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid rgba(0, 242, 255, 0.2);">
+                    <p style="color: #00f2ff; font-weight: bold; margin-bottom: 10px;">Account Status: ✓ Active</p>
+                    <p style="color: rgba(0, 242, 255, 0.7); font-size: 13px;">Your account is secure and active</p>
+                </div>
+
+                <button type="button" class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// State Management
+let userState = {
+    isLoggedIn: false,
+    username: null,
+    lastLogin: null
+};
+
+// Switch Tabs
+function switchTab(tabName) {
+    // Hide all panes
+    const panes = document.querySelectorAll('.tab-pane');
+    panes.forEach(pane => pane.classList.remove('active'));
+    
+    // Remove active from all buttons
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    
+    // Show selected pane
+    document.getElementById(tabName).classList.add('active');
+    
+    // Activate button
+    event.target.classList.add('active');
+    
+    // Update account tab display
+    if (tabName === 'account') {
+        updateAccountTab();
+    }
+}
+
+// Handle Login
+function handleLogin(event) {
+    event.preventDefault();
+    
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const messageEl = document.getElementById('loginMessage');
+    
+    // Validation
+    if (!username || !password) {
+        showMessage('Please fill in all fields', 'error', messageEl);
+        return;
+    }
+    
+    if (username.length < 3) {
+        showMessage('Username must be at least 3 characters', 'error', messageEl);
+        return;
+    }
+    
+    if (password.length < 4) {
+        showMessage('Password must be at least 4 characters', 'error', messageEl);
+        return;
+    }
+    
+    // Simulate login
+    userState.isLoggedIn = true;
+    userState.username = username;
+    userState.lastLogin = new Date().toLocaleTimeString();
+    
+    showMessage('✓ Login successful!', 'success', messageEl);
+    
+    // Clear inputs
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    
+    // Switch to account tab after 1 second
+    setTimeout(() => {
+        document.querySelector('[onclick="switchTab(\'account\')"]').click();
+    }, 1000);
+}
+
+// Handle Logout
+function handleLogout() {
+    userState.isLoggedIn = false;
+    userState.username = null;
+    
+    // Switch to login tab
+    document.querySelector('[onclick="switchTab(\'login\')"]').click();
+    
+    // Show success message
+    const messageEl = document.getElementById('loginMessage');
+    showMessage('✓ Logged out successfully!', 'success', messageEl);
+    
+    setTimeout(() => {
+        messageEl.style.display = 'none';
+    }, 3000);
+}
+
+// Update Account Tab
+function updateAccountTab() {
+    const loggedOutContent = document.getElementById('loggedOutContent');
+    const loggedInContent = document.getElementById('loggedInContent');
+    
+    if (userState.isLoggedIn) {
+        loggedOutContent.style.display = 'none';
+        loggedInContent.style.display = 'block';
+        document.getElementById('displayUsername').textContent = userState.username;
+        document.getElementById('lastLogin').textContent = userState.lastLogin;
+    } else {
+        loggedOutContent.style.display = 'block';
+        loggedInContent.style.display = 'none';
+    }
+}
+
+// Show Message
+function showMessage(text, type, element) {
+    element.textContent = text;
+    element.className = 'message ' + type;
+    
+    if (type === 'success') {
+        setTimeout(() => {
+            element.classList.remove('success');
+        }, 3000);
+    }
+}
+</script>
+
+</body>
+</html>
